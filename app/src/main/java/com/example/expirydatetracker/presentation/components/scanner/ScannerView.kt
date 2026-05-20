@@ -37,9 +37,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.example.expirydatetracker.R
 import com.example.expirydatetracker.util.TextAnalyzer
 import com.example.expirydatetracker.util.extractAllDates
 import com.google.mlkit.vision.barcode.BarcodeScannerOptions
@@ -211,7 +213,7 @@ fun ScannerView(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
-            Text("Camera permission required")
+            Text(stringResource(R.string.msg_camera_permission_required))
         }
     }
 }
@@ -267,6 +269,7 @@ private fun ScanFrameOverlay(mode: ScanMode) {
  * Crops the ImageProxy to the frame region and returns a Bitmap.
  * The frame is centered: [frameFraction] of width, height = width * aspectRatio.
  */
+@OptIn(ExperimentalGetImage::class)
 private fun cropToFrame(
     imageProxy: ImageProxy,
     frameFraction: Float,

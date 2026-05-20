@@ -50,9 +50,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.example.expirydatetracker.R
 import com.example.expirydatetracker.domain.model.ProductResult
 import com.example.expirydatetracker.presentation.components.common.ErrorMessage
 import com.example.expirydatetracker.presentation.components.scanner.ScanMode
@@ -134,8 +136,8 @@ fun ScanScreen(
     }
 
     val title = when (scanMode) {
-        ScanMode.BARCODE -> "Scan barcode"
-        ScanMode.EXPIRY_DATE -> "Scan expiry date"
+        ScanMode.BARCODE -> stringResource(R.string.title_scan_barcode)
+        ScanMode.EXPIRY_DATE -> stringResource(R.string.title_scan_expiry_date)
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -166,7 +168,7 @@ fun ScanScreen(
             }) {
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
+                    contentDescription = stringResource(R.string.cd_back),
                     tint = Color.White
                 )
             }
@@ -199,7 +201,7 @@ fun ScanScreen(
             ) {
                 Icon(
                     if(flashOn) Icons.Default.FlashOn else Icons.Default.FlashOff,
-                    contentDescription = "Flashlight",
+                    contentDescription = stringResource(R.string.cd_flashlight),
                     modifier = Modifier
                         .size(48.dp)
                 )
@@ -215,7 +217,7 @@ fun ScanScreen(
             ) {
                 Icon(
                     Icons.Outlined.Photo,
-                    contentDescription = "Gallery",
+                    contentDescription = stringResource(R.string.cd_gallery),
                     modifier = Modifier
                         .size(48.dp)
                 )
@@ -280,9 +282,9 @@ fun ScanScreen(
 
             Text(
                 text = if(scanMode == ScanMode.BARCODE)
-                    "Наведите камеру на штрихкод"
+                    stringResource(R.string.hint_aim_at_barcode)
                 else
-                    "Наведите камеру на дату срока годности",
+                    stringResource(R.string.hint_aim_at_date),
                 style = MaterialTheme.typography.titleMedium,
                 color = Color.White,
                 fontWeight = FontWeight.Medium,
@@ -312,7 +314,7 @@ fun ScanScreen(
                 ) {
 
                     Text(
-                        text = "Выберите дату окончания срока:",
+                        text = stringResource(R.string.hint_choose_expiry_date),
                         style = MaterialTheme.typography.titleMedium,
                         color = Color.White
                     )

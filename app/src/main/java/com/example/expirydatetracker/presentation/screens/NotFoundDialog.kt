@@ -40,10 +40,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.expirydatetracker.R
 import com.example.expirydatetracker.ui.theme.ExpiryDateTrackerTheme
 
 /**
@@ -86,7 +88,7 @@ fun NotFoundVariant2(
         ) {
             Icon(
                 Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = "Назад"
+                contentDescription = stringResource(R.string.cd_back)
             )
         }
 
@@ -126,7 +128,7 @@ fun NotFoundVariant2(
                 Spacer(Modifier.height(24.dp))
 
                 Text(
-                    text = "Продукт не найден",
+                    text = stringResource(R.string.title_product_not_found),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center
@@ -135,7 +137,7 @@ fun NotFoundVariant2(
                 Spacer(Modifier.height(8.dp))
 
                 Text(
-                    text = "Данный штрихкод отсутствует\nв базе данных",
+                    text = stringResource(R.string.msg_product_not_found),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -175,7 +177,7 @@ fun NotFoundVariant2(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        "Добавить вручную",
+                        stringResource(R.string.btn_add_manually),
                         style = MaterialTheme.typography.titleMedium
                     )
                 }
@@ -196,7 +198,7 @@ fun NotFoundVariant2(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        "Сканировать снова",
+                        stringResource(R.string.btn_scan_again),
                         style = MaterialTheme.typography.titleMedium
                     )
                 }

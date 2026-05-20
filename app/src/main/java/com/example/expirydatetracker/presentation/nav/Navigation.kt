@@ -49,6 +49,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -58,6 +59,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.expirydatetracker.R
 import com.example.expirydatetracker.presentation.screens.HistoryScreen
 import com.example.expirydatetracker.presentation.screens.MainScreen
 import com.example.expirydatetracker.presentation.screens.ProductScreen
@@ -99,7 +101,7 @@ fun Navigation() {
                         ) {
                             NavBarItem(
                                 icon = Icons.Default.Home,
-                                label = "Продукты",
+                                label = stringResource(R.string.tab_products),
                                 selected = currentRoute == Routes.MAIN,
                                 onClick = {
                                     navController.navigate(Routes.MAIN) {
@@ -117,7 +119,7 @@ fun Navigation() {
 
                             NavBarItem(
                                 icon = Icons.Outlined.History,
-                                label = "История",
+                                label = stringResource(R.string.tab_history),
                                 selected = currentRoute == Routes.HISTORY,
                                 onClick = {
                                     navController.navigate(Routes.HISTORY) {
@@ -147,7 +149,7 @@ fun Navigation() {
                         Icon(
                             if(isFabExpanded) Icons.Default.KeyboardArrowDown
                             else Icons.Default.KeyboardArrowUp,
-                            contentDescription = "Scan",
+                            contentDescription = stringResource(R.string.cd_scan),
                             modifier = Modifier.size(28.dp),
                             tint = MaterialTheme.colorScheme.onPrimary
                         )
@@ -291,13 +293,13 @@ private fun NavBarItem(
 fun FabMenu(onAddByHand: () -> Unit, onAddByScan: () -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         SmallFabItem(
-            label = "Добавить",
+            label = stringResource(R.string.btn_add),
             onClick = onAddByHand,
             imageVector = Icons.Default.Add
         )
 
         SmallFabItem(
-            label = "Сканировать",
+            label = stringResource(R.string.btn_scan),
             onClick = onAddByScan,
             imageVector = Icons.Default.QrCodeScanner
         )

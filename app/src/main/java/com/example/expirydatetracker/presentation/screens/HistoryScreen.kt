@@ -29,17 +29,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import coil.compose.AsyncImage
+import com.example.expirydatetracker.BuildConfig
+import com.example.expirydatetracker.R
 import com.example.expirydatetracker.domain.model.Product
 import com.example.expirydatetracker.presentation.viewmodel.ProductViewModel
 import com.example.expirydatetracker.worker.ExpiryCheckWorker
 import java.time.format.DateTimeFormatter
 
-fun runWorkerNow(context: Context) {
+private fun runWorkerNow(context: Context) {
     val request = OneTimeWorkRequestBuilder<ExpiryCheckWorker>()
         .build()
 
@@ -51,15 +54,13 @@ fun HistoryScreen(viewModel: ProductViewModel) {
     val history by viewModel.consumedProducts.collectAsState()
     val context = LocalContext.current
 
-
-
     if (history.isEmpty()) {
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = "No consumed products yet.",
+                text = stringResource(R.string.msg_no_consumed),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -73,15 +74,14 @@ fun HistoryScreen(viewModel: ProductViewModel) {
             items(history, key = { it.id }) { product ->
                 HistoryItem(product)
             }
-            item {
-                Button(onClick = {
-                    runWorkerNow(context)
-                }) {
-                    Text("Test notification")
+            if (BuildConfig.DEBUG) {
+                item {
+                    Button(onClick = { runWorkerNow(context) }) {
+                        Text(stringResource(R.string.btn_test_notification))
+                    }
                 }
             }
         }
-
     }
 }
 
@@ -123,8 +123,8 @@ private fun HistoryItem(product: Product) {
 
                 Text(
                     text = product.expiryDate
-                        ?.format(DateTimeFormatter.ofPattern("dd MMM yyyy"))
-                        ?: "No expiry date",
+                        ?.format(DateTimeFormatter.ofPattern(stringResource(R.string.date_format_short)))
+                        ?: stringResource(R.string.msg_no_expiry_date),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

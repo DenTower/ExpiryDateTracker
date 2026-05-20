@@ -14,22 +14,46 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.expirydatetracker"
-        minSdk = 24
+        applicationId = "com.dentower.productime"
+        minSdk = 26
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        vectorDrawables {
+            useSupportLibrary = true
+        }
+    }
+
+    signingConfigs {
+        create("release") {
+            val keystoreFile = providers.gradleProperty("PRODUCTIME_KEYSTORE_FILE").orNull
+            if (keystoreFile != null) {
+                storeFile = file(keystoreFile)
+                storePassword = providers.gradleProperty("PRODUCTIME_KEYSTORE_PASSWORD").orNull
+                keyAlias = providers.gradleProperty("PRODUCTIME_KEY_ALIAS").orNull
+                keyPassword = providers.gradleProperty("PRODUCTIME_KEY_PASSWORD").orNull
+            }
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            if (providers.gradleProperty("PRODUCTIME_KEYSTORE_FILE").orNull != null) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+        }
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
         }
     }
     compileOptions {
@@ -41,6 +65,16 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
+    }
+    packaging {
+        resources {
+            excludes += setOf(
+                "/META-INF/{AL2.0,LGPL2.1}",
+                "/META-INF/DEPENDENCIES",
+                "/META-INF/INDEX.LIST"
+            )
+        }
     }
 }
 

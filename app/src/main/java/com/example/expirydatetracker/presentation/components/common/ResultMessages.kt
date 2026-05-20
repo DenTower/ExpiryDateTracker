@@ -14,7 +14,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.example.expirydatetracker.R
 
 @Composable
 fun NotFoundMessage(onRetry: () -> Unit, onAddManually: () -> Unit) {
@@ -29,16 +31,16 @@ fun NotFoundMessage(onRetry: () -> Unit, onAddManually: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Product not found",
+                text = stringResource(R.string.title_product_not_found),
                 style = MaterialTheme.typography.bodyLarge
             )
             Spacer(Modifier.height(12.dp))
             Button(onClick = onAddManually, modifier = Modifier.fillMaxWidth()) {
-                Text("Add manually")
+                Text(stringResource(R.string.btn_add_manually))
             }
             Spacer(Modifier.height(8.dp))
             OutlinedButton(onClick = onRetry, modifier = Modifier.fillMaxWidth()) {
-                Text("Scan again")
+                Text(stringResource(R.string.btn_scan_again))
             }
         }
     }
@@ -63,7 +65,7 @@ fun ErrorMessage(message: String, onRetry: () -> Unit) {
             )
             Spacer(Modifier.height(12.dp))
             OutlinedButton(onClick = onRetry, modifier = Modifier.fillMaxWidth()) {
-                Text("Try again")
+                Text(stringResource(R.string.btn_try_again))
             }
         }
     }

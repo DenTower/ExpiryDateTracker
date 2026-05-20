@@ -41,11 +41,13 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import coil.compose.AsyncImage
+import com.example.expirydatetracker.R
 import com.example.expirydatetracker.domain.model.Product
 import com.example.expirydatetracker.domain.model.ProductStatus
 import com.example.expirydatetracker.presentation.viewmodel.ProductViewModel
@@ -67,7 +69,7 @@ fun MainScreen(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = "No products yet.\nTap central button to add.",
+                text = stringResource(R.string.msg_no_products),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -102,7 +104,7 @@ fun MainScreen(
             item {
                 if (expiringSoon.isNotEmpty() || fresh.isNotEmpty()) Spacer(Modifier.height(8.dp))
                 SectionHeader(
-                    title = "Просроченные",
+                    title = stringResource(R.string.section_expired),
                     count = expired.size,
                     color = Color(0xFFF44336)
                 )
@@ -120,7 +122,7 @@ fun MainScreen(
         if (expiringSoon.isNotEmpty()) {
             item {
                 SectionHeader(
-                    title = "Скоро истечёт",
+                    title = stringResource(R.string.section_expiring_soon),
                     count = expiringSoon.size,
                     color = Color(0xFFFF9800)
                 )
@@ -139,7 +141,7 @@ fun MainScreen(
             item {
                 if (expiringSoon.isNotEmpty()) Spacer(Modifier.height(8.dp))
                 SectionHeader(
-                    title = "Свежие",
+                    title = stringResource(R.string.section_fresh),
                     count = fresh.size,
                     color = Color(0xFF4CAF50)
                 )
@@ -158,7 +160,7 @@ fun MainScreen(
             item {
                 if (expiringSoon.isNotEmpty() || fresh.isNotEmpty() || expired.isNotEmpty()) Spacer(Modifier.height(8.dp))
                 SectionHeader(
-                    title = "Без даты",
+                    title = stringResource(R.string.section_no_date),
                     count = noDate.size,
                     color = Color(0xFF9E9E9E)
                 )
@@ -358,8 +360,8 @@ private fun TimelineProductCard(
                     Spacer(Modifier.height(2.dp))
                     Text(
                         text = product.expiryDate
-                            ?.format(DateTimeFormatter.ofPattern("dd MMMM yyyy"))
-                            ?: "Нет даты",
+                            ?.format(DateTimeFormatter.ofPattern(stringResource(R.string.date_format_full)))
+                            ?: stringResource(R.string.msg_date_not_set),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -381,7 +383,7 @@ private fun TimelineProductCard(
                             color = accentColor
                         )
                         Text(
-                            text = "дней",
+                            text = stringResource(R.string.unit_days_full),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             lineHeight = MaterialTheme.typography.labelSmall.lineHeight

@@ -1,3 +1,109 @@
 <resources>
-    <string name="app_name">ExpiryDateTracker</string>
+    <string name="app_name">ProducTime</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_back">Back</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_delete">Delete</string>
+    <string name="cd_scan">Scan</string>
+    <string name="cd_flashlight">Flashlight</string>
+    <string name="cd_gallery">Gallery</string>
+    <string name="cd_change_photo">Change photo</string>
+    <string name="cd_photo">Photo</string>
+    <string name="cd_scan_date">Scan date</string>
+
+    <!-- Buttons -->
+    <string name="btn_ok">OK</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_add">Add</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_add_product">Add product</string>
+    <string name="btn_save_changes">Save changes</string>
+    <string name="btn_delete_product">Delete product</string>
+    <string name="btn_add_manually">Add manually</string>
+    <string name="btn_scan_again">Scan again</string>
+    <string name="btn_try_again">Try again</string>
+    <string name="btn_pick">Pick</string>
+    <string name="btn_scan">Scan</string>
+    <string name="btn_scan_date">Scan date</string>
+    <string name="btn_pick_date">Pick date</string>
+    <string name="btn_pick_production_date">Pick production date</string>
+    <string name="btn_test_notification">Test notification</string>
+
+    <!-- Sections -->
+    <string name="section_photo">Photo</string>
+    <string name="section_info">Product info</string>
+    <string name="section_expiry_date">Expiry date</string>
+    <string name="section_expired">Expired</string>
+    <string name="section_expiring_soon">Expiring soon</string>
+    <string name="section_fresh">Fresh</string>
+    <string name="section_no_date">No date</string>
+
+    <!-- Labels -->
+    <string name="label_name">Name</string>
+    <string name="label_product_name">Product name</string>
+    <string name="label_expiry_date">Expiry date</string>
+    <string name="label_days_count">Days count</string>
+    <string name="label_days_until_expiry">Days until expiry</string>
+    <string name="label_production_date">Production date</string>
+    <string name="label_shelf_life_days">Shelf life (days)</string>
+
+    <!-- Titles -->
+    <string name="title_add_product">Add product</string>
+    <string name="title_edit_product">Edit product</string>
+    <string name="title_product_found">Product found</string>
+    <string name="title_product">Product</string>
+    <string name="title_scan_barcode">Scan barcode</string>
+    <string name="title_scan_expiry_date">Scan expiry date</string>
+    <string name="title_product_not_found">Product not found</string>
+
+    <!-- Messages -->
+    <string name="msg_no_products">No products yet.\nTap central button to add.</string>
+    <string name="msg_no_consumed">No consumed products yet.</string>
+    <string name="msg_product_not_found">This barcode is not\nin the database</string>
+    <string name="msg_no_expiry_date">No expiry date</string>
+    <string name="msg_not_set">Not set</string>
+    <string name="msg_date_not_set">No date</string>
+    <string name="msg_tap_to_add_photo">Tap to add photo</string>
+    <string name="msg_tap_to_change">Tap to change</string>
+    <string name="msg_camera_permission_required">Camera permission required</string>
+
+    <!-- Hints -->
+    <string name="hint_aim_at_barcode">Aim camera at the barcode</string>
+    <string name="hint_aim_at_date">Aim camera at the expiry date</string>
+    <string name="hint_choose_expiry_date">Choose expiry date:</string>
+
+    <!-- Tabs -->
+    <string name="tab_products">Products</string>
+    <string name="tab_history">History</string>
+
+    <!-- Date input modes -->
+    <string name="date_mode_date">Date</string>
+    <string name="date_mode_days_from_today">Days from today</string>
+    <string name="date_mode_date_plus_days">Date + days</string>
+    <string name="date_mode_days_held">Days held</string>
+    <string name="date_mode_date_and_days">Date and days</string>
+
+    <!-- Placeholders / formats -->
+    <string name="placeholder_date_pattern">dd.MM.yyyy</string>
+    <string name="date_format_full">dd MMMM yyyy</string>
+    <string name="date_format_short">dd MMM yyyy</string>
+
+    <!-- Units -->
+    <string name="unit_days_short">d.</string>
+    <string name="unit_days_full">days</string>
+    <string name="placeholder_question">\?</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">Expiry alerts</string>
+    <string name="notif_title">Expiry check</string>
+    <string name="notif_summary">🟢 %1$d  🟡 %2$d  🔴 %3$d</string>
+    <string name="notif_line_fresh">🟢 Fresh: %1$d</string>
+    <string name="notif_line_expiring">🟡 Expiring soon: %1$d</string>
+    <string name="notif_line_expired">🔴 Expired: %1$d</string>
+    <string name="notif_line_total">Total: %1$d</string>
+
+    <!-- Errors -->
+    <string name="error_unknown">Unknown error</string>
+    <string name="error_unknown_status">Unknown status</string>
 </resources>

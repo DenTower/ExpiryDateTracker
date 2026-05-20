@@ -25,6 +25,7 @@ import io.ktor.client.plugins.logging.LogLevel
 import io.ktor.client.plugins.logging.Logger
 import io.ktor.client.plugins.logging.Logging
 import android.util.Log
+import com.example.expirydatetracker.BuildConfig
 import com.example.expirydatetracker.domain.usecase.GetProductsUseCase
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
@@ -51,11 +52,13 @@ object AppModule {
     @Singleton
     fun provideHttpClient(): HttpClient {
         return HttpClient(CIO) {
-            install(Logging) {
-                level = LogLevel.ALL
-                logger = object : Logger {
-                    override fun log(message: String) {
-                        Log.d("Ktor", message)
+            if (BuildConfig.DEBUG) {
+                install(Logging) {
+                    level = LogLevel.ALL
+                    logger = object : Logger {
+                        override fun log(message: String) {
+                            Log.d("Ktor", message)
+                        }
                     }
                 }
             }

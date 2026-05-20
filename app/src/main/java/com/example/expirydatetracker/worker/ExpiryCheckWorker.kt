@@ -49,27 +49,25 @@ class ExpiryCheckWorker @AssistedInject constructor(
         if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 CHANNEL_ID,
-                "Expiry alerts",
+                context.getString(R.string.notif_channel_name),
                 NotificationManager.IMPORTANCE_DEFAULT
             )
             notificationManager.createNotificationChannel(channel)
         }
 
-        val summary = buildString {
-            append("\uD83D\uDFE2 $freshCount  ")
-            append("\uD83D\uDFE1 $soonCount  ")
-            append("\uD83D\uDD34 $expiredCount")
-        }
+        val summary = context.getString(
+            R.string.notif_summary, freshCount, soonCount, expiredCount
+        )
 
         val style = NotificationCompat.InboxStyle()
-            .addLine("\uD83D\uDFE2 Свежие: $freshCount")
-            .addLine("\uD83D\uDFE1 Скоро истечёт: $soonCount")
-            .addLine("\uD83D\uDD34 Просроченные: $expiredCount")
-            .addLine("Всего: ${freshCount + soonCount + expiredCount}")
+            .addLine(context.getString(R.string.notif_line_fresh, freshCount))
+            .addLine(context.getString(R.string.notif_line_expiring, soonCount))
+            .addLine(context.getString(R.string.notif_line_expired, expiredCount))
+            .addLine(context.getString(R.string.notif_line_total, freshCount + soonCount + expiredCount))
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle("Проверка годности")
+            .setContentTitle(context.getString(R.string.notif_title))
             .setContentText(summary)
             .setStyle(style)
             .setAutoCancel(true)

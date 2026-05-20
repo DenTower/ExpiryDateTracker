@@ -7,21 +7,24 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.annotation.StringRes
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.*
 import androidx.compose.ui.unit.dp
+import com.example.expirydatetracker.R
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
-enum class ExpiryInputMode(val label: String) {
-    DATE("Date"),
-    DAYS_FROM_TODAY("Days from today"),
-    DATE_PLUS_DAYS("Date + days")
+enum class ExpiryInputMode(@StringRes val labelRes: Int) {
+    DATE(R.string.date_mode_date),
+    DAYS_FROM_TODAY(R.string.date_mode_days_from_today),
+    DATE_PLUS_DAYS(R.string.date_mode_date_plus_days)
 }
 
 private class DateMaskTransformation : VisualTransformation {
@@ -142,7 +145,7 @@ fun ExpiryDateInput(
                 FilterChip(
                     selected = mode == inputMode,
                     onClick = { mode = inputMode },
-                    label = { Text(inputMode.label) }
+                    label = { Text(stringResource(inputMode.labelRes)) }
                 )
                 Spacer(Modifier.width(8.dp))
             }
@@ -163,8 +166,8 @@ fun ExpiryDateInput(
                             onDateResolved(it)
                         }
                     },
-                    label = { Text("Expiry date") },
-                    placeholder = { Text("dd.MM.yyyy") },
+                    label = { Text(stringResource(R.string.label_expiry_date)) },
+                    placeholder = { Text(stringResource(R.string.placeholder_date_pattern)) },
                     singleLine = true,
                     visualTransformation = dateMask,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -188,7 +191,7 @@ fun ExpiryDateInput(
                             onDateResolved(resolved)
                         }
                     },
-                    label = { Text("Days until expiry") },
+                    label = { Text(stringResource(R.string.label_days_until_expiry)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth()
@@ -208,8 +211,8 @@ fun ExpiryDateInput(
                             onDateResolved(it)
                         }
                     },
-                    label = { Text("Production date") },
-                    placeholder = { Text("dd.MM.yyyy") },
+                    label = { Text(stringResource(R.string.label_production_date)) },
+                    placeholder = { Text(stringResource(R.string.placeholder_date_pattern)) },
                     singleLine = true,
                     visualTransformation = dateMask,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -228,7 +231,7 @@ fun ExpiryDateInput(
                             onDateResolved(it)
                         }
                     },
-                    label = { Text("Shelf life (days)") },
+                    label = { Text(stringResource(R.string.label_shelf_life_days)) },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     modifier = Modifier.fillMaxWidth()

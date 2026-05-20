@@ -67,9 +67,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.annotation.StringRes
 import coil.compose.AsyncImage
+import com.example.expirydatetracker.R
 import com.example.expirydatetracker.domain.model.Product
 import com.example.expirydatetracker.domain.model.ProductStatus
 import com.example.expirydatetracker.presentation.viewmodel.ProductViewModel
@@ -79,10 +82,10 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
-private enum class DateInputMode(val label: String) {
-    EXPIRY_DATE("Дата"),
-    DAYS_FROM_TODAY("Дней хранится"),
-    DAYS_FROM_DATE("Дата и дни")
+private enum class DateInputMode(@StringRes val labelRes: Int) {
+    EXPIRY_DATE(R.string.date_mode_date),
+    DAYS_FROM_TODAY(R.string.date_mode_days_held),
+    DAYS_FROM_DATE(R.string.date_mode_date_and_days)
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
@@ -129,10 +132,10 @@ fun ProductScreen(
     }
 
     val title = when (mode) {
-        "add" -> "Добавить продукт"
-        "edit" -> "Редактировать"
-        "scan" -> "Продукт найден"
-        else -> "Продукт"
+        "add" -> stringResource(R.string.title_add_product)
+        "edit" -> stringResource(R.string.title_edit_product)
+        "scan" -> stringResource(R.string.title_product_found)
+        else -> stringResource(R.string.title_product)
     }
 
     Scaffold(
@@ -147,7 +150,7 @@ fun ProductScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад")
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.cd_back))
                     }
                 },
                 actions = {
@@ -160,7 +163,7 @@ fun ProductScreen(
                         }) {
                             Icon(
                                 Icons.Default.Delete,
-                                contentDescription = "Удалить",
+                                contentDescription = stringResource(R.string.cd_delete),
                                 tint = MaterialTheme.colorScheme.error
                             )
                         }
@@ -183,7 +186,7 @@ fun ProductScreen(
             // Photo section
             SectionCard(
                 icon = Icons.Outlined.AddAPhoto,
-                title = "Фото"
+                title = stringResource(R.string.section_photo)
             ) {
                 if(imageUri.isNotBlank()) {
                     Box(
@@ -232,7 +235,7 @@ fun ProductScreen(
                             )
                             Spacer(Modifier.height(8.dp))
                             Text(
-                                "Нажмите, чтобы добавить фото",
+                                stringResource(R.string.msg_tap_to_add_photo),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f)
                             )
@@ -244,7 +247,7 @@ fun ProductScreen(
             // Product info section
             SectionCard(
                 icon = Icons.Outlined.Edit,
-                title = "Информация"
+                title = stringResource(R.string.section_info)
             ) {
                 if(effectiveBarcode != null) {
                     Row(
@@ -274,7 +277,7 @@ fun ProductScreen(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Название") },
+                    label = { Text(stringResource(R.string.label_name)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
@@ -288,7 +291,7 @@ fun ProductScreen(
             // Expiry date section
             SectionCard(
                 icon = Icons.Outlined.CalendarMonth,
-                title = "Срок годности"
+                title = stringResource(R.string.section_expiry_date)
             ) {
                 val parsedDate = runCatching {
                     LocalDate.parse(resolvedDate, DateTimeFormatter.ISO_LOCAL_DATE)
@@ -348,7 +351,7 @@ fun ProductScreen(
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
-                            text = daysText.ifEmpty { "?" } + " д.",
+                            text = daysText.ifEmpty { stringResource(R.string.placeholder_question) } + " " + stringResource(R.string.unit_days_short),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = if(parsedDate != null)
@@ -363,8 +366,8 @@ fun ProductScreen(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = parsedDate
-                                ?.format(DateTimeFormatter.ofPattern("dd MMMM yyyy"))
-                                ?: "Не указан",
+                                ?.format(DateTimeFormatter.ofPattern(stringResource(R.string.date_format_full)))
+                                ?: stringResource(R.string.msg_not_set),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = if(parsedDate != null)
@@ -389,7 +392,7 @@ fun ProductScreen(
                         FilterChip(
                             selected = dateMode == mode,
                             onClick = { dateMode = mode },
-                            label = { Text(mode.label) }
+                            label = { Text(stringResource(mode.labelRes)) }
                         )
                     }
                 }
@@ -413,7 +416,7 @@ fun ProductScreen(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(Modifier.width(6.dp))
-                                Text("Выбрать")
+                                Text(stringResource(R.string.btn_pick))
                             }
                             OutlinedButton(
                                 onClick = onScanDate,
@@ -426,7 +429,7 @@ fun ProductScreen(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Spacer(Modifier.width(6.dp))
-                                Text("Сканировать")
+                                Text(stringResource(R.string.btn_scan))
                             }
                         }
                     }
@@ -452,7 +455,7 @@ fun ProductScreen(
                                     }
                                 }
                             },
-                            label = { Text("Количество дней") },
+                            label = { Text(stringResource(R.string.label_days_count)) },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             modifier = Modifier.fillMaxWidth(),
@@ -482,8 +485,8 @@ fun ProductScreen(
                             Spacer(Modifier.width(6.dp))
                             Text(
                                 parsedBaseDate
-                                    ?.format(DateTimeFormatter.ofPattern("dd MMMM yyyy"))
-                                    ?: "Выбрать дату производства"
+                                    ?.format(DateTimeFormatter.ofPattern(stringResource(R.string.date_format_full)))
+                                    ?: stringResource(R.string.btn_pick_production_date)
                             )
                         }
 
@@ -501,7 +504,7 @@ fun ProductScreen(
                                         ChronoUnit.DAYS.between(LocalDate.now(), newDate).toString()
                                 }
                             },
-                            label = { Text("Срок хранения (дни)") },
+                            label = { Text(stringResource(R.string.label_shelf_life_days)) },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             modifier = Modifier.fillMaxWidth(),
@@ -548,12 +551,12 @@ fun ProductScreen(
                                 }
                                 showDatePicker = false
                             }) {
-                                Text("Ок")
+                                Text(stringResource(R.string.btn_ok))
                             }
                         },
                         dismissButton = {
                             TextButton(onClick = { showDatePicker = false }) {
-                                Text("Отмена")
+                                Text(stringResource(R.string.btn_cancel))
                             }
                         }
                     ) {
@@ -596,12 +599,12 @@ fun ProductScreen(
                                 }
                                 showBaseDatePicker = false
                             }) {
-                                Text("Ок")
+                                Text(stringResource(R.string.btn_ok))
                             }
                         },
                         dismissButton = {
                             TextButton(onClick = { showBaseDatePicker = false }) {
-                                Text("Отмена")
+                                Text(stringResource(R.string.btn_cancel))
                             }
                         }
                     ) {
@@ -646,8 +649,8 @@ fun ProductScreen(
             ) {
                 Text(
                     when (mode) {
-                        "add" -> "Добавить"
-                        else -> "Сохранить"
+                        "add" -> stringResource(R.string.btn_add)
+                        else -> stringResource(R.string.btn_save)
                     },
                     style = MaterialTheme.typography.titleMedium
                 )
